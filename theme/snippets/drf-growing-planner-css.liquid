@@ -1,0 +1,33 @@
+{%- comment -%}
+  Growing Planner page only (rendered from sections/df-page-clean.liquid when page.handle is growing-planner).
+  20 Nov v2: guide/FAQ heading type step and one left edge on desktop.
+{%- endcomment -%}
+<style id="drf-gp-page-css">
+  .page-width .df-bc, #gp-guide, #gp-faq {
+    --drf-gp-w: min(1180px, calc(100vw - 40px));
+    width: var(--drf-gp-w);
+    max-width: none;
+    margin-left: calc(50% - var(--drf-gp-w) / 2);
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+  .page-width .df-bc { margin-top: 14px; margin-bottom: 6px; }
+  .gp-more-tools, .gp-cta {
+    --drf-gp-w: min(1180px, calc(100vw - 40px));
+    max-width: min(68ch, var(--drf-gp-w));
+    margin-left: calc(50% - var(--drf-gp-w) / 2);
+    margin-right: 0;
+  }
+  #gp-guide > *, #gp-faq > * { max-width: 68ch; }
+  #gp-guide ol { padding-left: 1.4em; }
+  #gp-guide h3, #gp-faq h3 { font-size: 20px; font-weight: 600; line-height: 1.25; margin: 32px 0 14px; }
+  #gp-guide h3 + p, #gp-faq h3 + p { margin-top: 0; }
+  @media (max-width: 749px) {
+    #gp-guide h3, #gp-faq h3 { font-size: 19px; margin: 30px 0 13px; }
+  }
+  .gp-cta { font-size: 19px; line-height: 1.5; margin-top: 36px; color: #1f2a24; }
+  .gp-cta a { font-weight: 600; color: #1b3d2f; text-decoration: underline; text-underline-offset: 3px; }
+  .gp-cta a:hover, .gp-cta a:focus-visible { color: #7e621f; }
+  #gp-root { scroll-margin-top: 96px; }
+  @media (max-width: 749px) { .gp-cta { font-size: 18px; margin-top: 30px; } }
+</style>
