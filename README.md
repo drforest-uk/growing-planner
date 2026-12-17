@@ -8,7 +8,7 @@ It is free from start to finish. There is no sign-up and no email, and your plan
 
 Built by [Dr Forest](https://www.drforest.co.uk), a small-batch organic fertiliser maker in Stockport. Released under the MIT licence.
 
-![An 8 metre raised bed in August, planned with the Growing Planner](https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-in-bloom.jpg?width=1600)
+![Dr Forest free growing planner](images/growing-planner-share.jpg)
 
 ---
 
@@ -34,6 +34,10 @@ The planner turns three answers into a full season's plan:
 3. **Your plan**: press **Make my plan**. Each crop gets its own stretch of bed, a start date and the number of plants that fit.
 
 From there you get a monthly job list, a 3D view of your beds through the year, harvest and food-value totals, crop rotation for next year, and a plan you can print, export or share.
+
+![An 8 metre raised bed in August, planned with the Growing Planner: sunflowers, sweet peas, dahlias, zinnias, tomatoes, runner beans, nasturtiums and marigolds in bloom](images/garden-planner-in-bloom.jpg)
+
+*One 8 m raised bed in August, as the planner draws it.*
 
 It covers 150 crops, from tomatoes, potatoes and salads to fruit, herbs and cut flowers, with timings and spacings based on Charles Dowding's no-dig methods and RHS advice for the UK.
 
@@ -243,6 +247,7 @@ Any current version of Chrome, Edge, Firefox or Safari, on desktop or phone. The
 | `growing-planner-v31c.js` | The planner (version 31c). |
 | `growing-planner-sprite-2667e804.webp` | Crop pictures used by the planner. Keep it beside the script. |
 | `example.html` | A minimal page that runs the planner. |
+| `images/` | The planner's artwork used in this README and on the live page. |
 | `shopify-page/growing-planner-body.html` | The page body used on drforest.co.uk: the intro, the planner mount, the how-it-works guide and the FAQ. |
 | `theme/snippets/drf-growing-planner-css.liquid` | Page layout CSS from the Dr Forest Shopify theme. |
 
