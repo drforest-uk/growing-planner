@@ -1,12 +1,15 @@
 # Growing Planner
 
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-1b3d2f)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/drforestuk/growing-planner?color=1b3d2f&label=release)](https://github.com/drforestuk/growing-planner/releases/latest) [![Live demo](https://img.shields.io/badge/demo-live-7e621f)](https://drforestuk.github.io/growing-planner/)
+
 A free garden planner for raised beds and allotments. Tell it how much room you have and what you like to eat, and it builds a month-by-month growing plan from today: what goes where, when to sow and plant, how many plants fit, and what you can expect to harvest.
 
-**Use it now:** [drforest.co.uk/pages/growing-planner](https://www.drforest.co.uk/pages/growing-planner)
+**Use it now:** [drforest.co.uk/pages/growing-planner](https://www.drforest.co.uk/pages/growing-planner)  
+**Open-source demo:** [drforestuk.github.io/growing-planner](https://drforestuk.github.io/growing-planner/), running straight from this repository
 
 It is free from start to finish. There is no sign-up and no email, and your plan stays in your own browser.
 
-Built by [Dr Forest](https://www.drforest.co.uk), a small-batch organic fertiliser maker in Stockport. Released under the MIT licence.
+Built by [Dr Forest](https://www.drforest.co.uk), a small-batch fertiliser maker in Stockport. Released under the MIT licence.
 
 ![Dr Forest free growing planner](images/growing-planner-share.jpg)
 
@@ -21,6 +24,7 @@ Built by [Dr Forest](https://www.drforest.co.uk), a small-batch organic fertilis
 - [Privacy](#privacy)
 - [Running it on your own website](#running-it-on-your-own-website)
 - [Files in this repository](#files-in-this-repository)
+- [Contributing and support](#contributing-and-support)
 - [Licence](#licence)
 
 ---
@@ -236,7 +240,7 @@ Any current version of Chrome, Edge, Firefox or Safari, on desktop or phone. The
 
 - The file is built and minified, around 2.3 MB, with all crop data, artwork and styles inside it.
 - The script name carries its version (`v31c`). Update the filename when you replace it so browsers do not serve an old copy.
-- The file has not been tested outside drforest.co.uk. If something breaks on your site, please open an issue.
+- The [live demo](https://drforestuk.github.io/growing-planner/) runs from this repository on GitHub Pages, with no Dr Forest services behind it. `index.html` is that page.
 
 ---
 
@@ -246,10 +250,23 @@ Any current version of Chrome, Edge, Firefox or Safari, on desktop or phone. The
 |---|---|
 | `growing-planner-v31c.js` | The planner (version 31c). |
 | `growing-planner-sprite-2667e804.webp` | Crop pictures used by the planner. Keep it beside the script. |
-| `example.html` | A minimal page that runs the planner. |
+| `index.html` | The live demo page served by GitHub Pages. |
+| `example.html` | A minimal page that runs the planner, to copy into your own site. |
 | `images/` | The planner's artwork used in this README and on the live page. |
 | `shopify-page/growing-planner-body.html` | The page body used on drforest.co.uk: the intro, the planner mount, the how-it-works guide and the FAQ. |
 | `theme/snippets/drf-growing-planner-css.liquid` | Page layout CSS from the Dr Forest Shopify theme. |
+
+| `CHANGELOG.md` | What changed in each release. |
+
+---
+
+## Contributing and support
+
+- **Found a problem?** [Open a bug report](https://github.com/drforestuk/growing-planner/issues/new/choose). Your browser, device and postcode district help a great deal.
+- **Want a crop added, or a date corrected?** [Open a feature or crop request](https://github.com/drforestuk/growing-planner/issues/new/choose), with a source for the figures where you can.
+- **Security problem?** Please email rather than posting publicly. See the [security policy](SECURITY.md).
+
+Read the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md) before taking part.
 
 ---
 
