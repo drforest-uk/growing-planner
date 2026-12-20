@@ -4,7 +4,7 @@ Thank you for taking an interest. The Growing Planner is a free tool for gardene
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/drforestuk/growing-planner/issues/new/choose) and choose **Bug report**. Please include:
+Open an [issue](https://github.com/drforest-uk/growing-planner/issues/new/choose) and choose **Bug report**. Please include:
 
 - what you did, step by step
 - what you expected to happen, and what happened instead
