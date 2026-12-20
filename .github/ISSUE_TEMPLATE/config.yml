@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Use the planner
+    url: https://www.drforest.co.uk/pages/growing-planner
+    about: The live Growing Planner on drforest.co.uk.
+  - name: Private or security matters
+    url: mailto:joe@drforest.co.uk
+    about: Email the maintainer directly. Please do not report security problems in a public issue.
