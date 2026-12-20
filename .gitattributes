@@ -1,0 +1,4 @@
+# The planner is a built, minified file. Count it as JavaScript in the language bar.
+*.js linguist-generated=false linguist-vendored=false linguist-detectable=true
+*.liquid linguist-detectable=false
+shopify-page/*.html linguist-documentation=true
