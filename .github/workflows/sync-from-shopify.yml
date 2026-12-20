@@ -1,0 +1,58 @@
+name: Sync from drforest.co.uk
+
+# Checks the live Growing Planner every night and copies any changes into this repository.
+# A new script version on Shopify (for example growing-planner-v32.js) also gets a GitHub release.
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-from-shopify
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Copy the live planner from drforest.co.uk
+        id: sync
+        run: python scripts/sync_from_shopify.py
+
+      - name: Commit any changes
+        id: commit
+        run: |
+          git config user.name "Dr Forest sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes on the live site."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Sync from drforest.co.uk: ${{ steps.sync.outputs.version }}"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish a release for a new version
+        if: steps.sync.outputs.new_version == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.sync.outputs.version }}"
+          if gh release view "$V" >/dev/null 2>&1; then
+            echo "Release $V already exists."
+          else
+            gh release create "$V" \
+              --title "Growing Planner $V" \
+              --notes "Synced automatically from the live planner at https://www.drforest.co.uk/pages/growing-planner. See CHANGELOG.md for details. Try it at https://drforest-uk.github.io/growing-planner/"
+          fi
