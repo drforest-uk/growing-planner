@@ -23,7 +23,7 @@ If a sowing date, spacing or harvest figure looks wrong, open a bug report with 
 
 ## Code changes
 
-The planner ships as a single built file, `growing-planner-v31c.js`. Changes to it are made from the working source and rebuilt, so pull requests against the built file cannot be merged directly. If you have a fix, open an issue first and describe it; a pull request showing the change is welcome as a reference.
+The planner ships as a single built file, `growing-planner-v32b.js`. Changes to it are made from the working source and rebuilt, so pull requests against the built file cannot be merged directly. If you have a fix, open an issue first and describe it; a pull request showing the change is welcome as a reference.
 
 ## Conduct
 
