@@ -204,7 +204,7 @@ The planner is a single self-contained JavaScript file with no dependencies. It 
 
 Put these two files in the same folder on your web server:
 
-- `growing-planner-v32b.js`
+- `growing-planner-v32i.js`
 - `growing-planner-sprite-2667e804.webp` (the crop pictures; the script looks for it next to itself)
 
 ### Add it to a page
@@ -213,7 +213,7 @@ Put these two files in the same folder on your web server:
 <div id="gp-root" data-export="1">
   <noscript><p>The planner needs JavaScript switched on.</p></noscript>
 </div>
-<script src="/path/to/growing-planner-v32b.js" charset="utf-8"></script>
+<script src="/path/to/growing-planner-v32i.js" charset="utf-8"></script>
 ```
 
 The script finds the element with `id="gp-root"` and builds the planner inside it. There must be only one on the page. `example.html` in this repository is a complete page you can start from.
@@ -255,7 +255,7 @@ This repository copies itself from the live planner on drforest.co.uk every nigh
 
 | File | What it is |
 |---|---|
-| `growing-planner-v32b.js` | The planner itself. |
+| `growing-planner-v32i.js` | The planner itself. |
 | `growing-planner-sprite-2667e804.webp` | Crop pictures used by the planner. Keep it beside the script. |
 | `index.html` | The live demo page served by GitHub Pages. |
 | `example.html` | A minimal page that runs the planner, to copy into your own site. |
