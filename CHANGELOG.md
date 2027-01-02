@@ -1,5 +1,9 @@
 # Changelog
 
+## v35-6 — 2 January 2027
+
+Synced from the live planner on drforest.co.uk (previously v34).
+
 ## v34 — 29 December 2026
 
 Synced from the live planner on drforest.co.uk (previously v32i).

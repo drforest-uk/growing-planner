@@ -1,239 +1,112 @@
 <header class="gp-intro" id="gpx-hero">
 <style>
-#gpx-hero,#gp-guide,#gp-faq,#gpx-end{--g:#1b3d2f;--gold:#dcb662;--goldt:#7e621f;--ink:#1f2a24;--mut:#4c5f54;--line:#e2dccf;--se:var(--drf-serif,"Cormorant Garamond",Georgia,serif);--sa:var(--drf-sans,Jost,sans-serif);font-family:var(--sa);letter-spacing:.01em;box-sizing:border-box}
-#gpx-hero,#gpx-end{width:min(1180px,calc(100vw - 40px));max-width:none;margin-left:calc(50% - min(1180px,calc(100vw - 40px))/2);margin-right:0}
-#gpx-hero *,#gp-guide *,#gp-faq *,#gpx-end *{box-sizing:border-box}
-#gpx-hero,#gpx-end,#gp-guide .dark{border:0 solid;border-image:linear-gradient(#1b3d2f,#1b3d2f) fill 0/0/0 100vw}
-#gp-guide .cream{border:0 solid;border-image:linear-gradient(#f7f5f0,#f7f5f0) fill 0/0/0 100vw}
-#gpx-hero{margin-top:22px;padding:80px 0}
-#gpx-hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:80px;align-items:center}
-#gpx-hero h1{margin:0;font-family:var(--se);font-weight:400;font-size:clamp(42px,5vw,64px);line-height:1.02;letter-spacing:-.01em;color:#fffdf7;text-wrap:balance}
-#gpx-hero h1 em{color:var(--gold);font-style:italic}
-#gpx-hero .say{margin:24px 0 0;font-size:19px;line-height:1.55;color:#dfe5da;max-width:30em}
-#gpx-hero .act{margin:36px 0 0}
-#gpx-hero .free{margin:18px 0 0;font-size:15.5px;color:#c9d3c6}
-#gpx-hero a.go,#gpx-end a.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 36px;border-radius:999px;background:var(--gold);color:#1b2a1f;font-family:var(--sa);font-size:17px;font-weight:600;letter-spacing:.02em;text-decoration:none;transition:background .15s}
-#gpx-hero a.go:hover,#gpx-end a.go:hover{background:#ecca80;color:#1b2a1f}
-#gpx-hero a:focus-visible,#gpx-end a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#gp-guide a:focus-visible,#gp-faq summary:focus-visible{outline:3px solid var(--goldt);outline-offset:3px}
-.rte #gpx-hero .pic img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
-#gpx-hero.back{padding:36px 0}
-#gpx-hero.back .pic,#gpx-hero.back .say,#gpx-hero.back .free{display:none}
-#gpx-hero.back .top{display:block}
-#gpx-hero.back h1{font-size:clamp(30px,3.6vw,44px)}
-#gpx-hero.back .act{margin-top:20px}
-#gp-root#gp-root .gpx-start{padding:56px 0 24px;max-width:780px}
-#gp-root#gp-root .gpx-start h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,52px)!important;line-height:1.06;margin:0 0 12px;color:#1b3d2f}
-#gp-root#gp-root .gpx-start .lead{text-wrap:balance}
-#gp-root{margin-top:1px;scroll-margin-top:-70px}
-#gpx-hero.back~#gp-root#gp-root .gpx-start{display:none}
-#gp-guide.gp-guide{margin-top:0;color:var(--ink);font-size:18px;line-height:1.6}
-#gp-guide>*{max-width:none}
-#gp-guide .band{padding:110px 0;scroll-margin-top:76px;text-align:center}
-#gp-guide h2,#gp-guide .band h3,#gp-faq h2,#gpx-end h2{font-family:var(--se);font-weight:400;font-size:clamp(36px,4.6vw,56px);line-height:1.06;letter-spacing:-.01em;color:var(--g);margin:0 auto 16px;max-width:18em;text-wrap:balance}
-#gp-guide .band p{margin:0 auto;max-width:35em;font-size:19px;line-height:1.55;color:var(--mut);text-wrap:balance}
-#gp-guide .dark h3{color:#fffdf7}
-#gp-guide .dark p{color:#dfe5da}
-#gp-guide .band a{color:var(--g);text-decoration:underline;text-underline-offset:3px}
-#gp-guide ol.steps{list-style:none;counter-reset:s;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px}
-#gp-guide ol.steps li{counter-increment:s;margin:0;padding:0;list-style:none;color:var(--mut);font-size:17px}
-#gp-guide ol.steps li:before{content:counter(s);display:block;font-family:var(--se);font-size:64px;line-height:1;color:var(--goldt);margin-bottom:14px}
-#gp-guide ol.steps strong{display:block;font-size:21px;font-weight:500;color:var(--g);margin-bottom:6px}
-.gpx-win{display:block;margin:52px auto 0;max-width:980px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(31,42,36,.09),0 30px 70px -20px rgba(20,40,30,.28)}
-.rte .gpx-win img{display:block;width:100%;max-width:none;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
-#gp-guide .dark .gpx-win{box-shadow:0 30px 70px rgba(0,0,0,.35)}
-.gpx-pick{position:relative;margin:36px 0 0;min-width:0}
-.gpx-pick>input{position:absolute;opacity:0;width:1px;height:1px;margin:0;top:20px;left:50%}
-.gpx-pick>label{display:inline-flex;align-items:center;min-height:44px;margin:0 3px 6px;padding:0 20px;border-radius:999px;font-size:16px;letter-spacing:.01em;color:var(--g);cursor:pointer;box-shadow:inset 0 0 0 1px #cfc6b2;transition:background .15s}
-.gpx-pick>label:hover{background:rgba(220,182,98,.2)}
-.dark .gpx-pick>label{color:#f3f1e8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.34)}
-.gpx-pick .gpx-win{display:none;margin-top:28px}
-.gpx-pick>input:nth-of-type(1):checked~.w1,.gpx-pick>input:nth-of-type(2):checked~.w2,.gpx-pick>input:nth-of-type(3):checked~.w3{display:block}
-.gpx-pick>input:checked+label{background:var(--g);color:#fff;box-shadow:none}
-.dark .gpx-pick>input:checked+label{background:#f5f2ec;color:var(--g)}
-.gpx-pick>input:focus-visible+label{outline:3px solid var(--goldt);outline-offset:3px}
-.dark .gpx-pick>input:focus-visible+label{outline-color:#fff}
-#gp-faq.gp-faq{margin-top:0;padding:110px 0}
-#gp-faq>*{max-width:none}
-#gp-faq h2{text-align:center;margin-bottom:44px}
-#gp-faq>.qs{max-width:800px;margin:0 auto;border-top:1px solid var(--line)}
-#gp-faq details{border-bottom:1px solid var(--line)}
-#gp-faq summary{list-style:none;cursor:pointer;display:flex;gap:20px;justify-content:space-between;align-items:center;padding:22px 0;min-height:44px}
+#gpx-hero,#gp-guide,#gp-faq{--g:#1b3d2f;--deep:#12291f;--gold:#dcb662;--goldt:#7e621f;--mut:#46574c;--se:var(--drf-serif,"Cormorant Garamond",Georgia,serif);--sa:var(--drf-sans,Jost,sans-serif);font-family:var(--sa);letter-spacing:0;box-sizing:border-box;width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:0}
+#gpx-hero *,#gp-guide *,#gp-faq *{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+html.gpa-lock shopify-chat{display:none!important}
+#gpx-hero{position:relative;overflow:hidden;background:var(--deep);margin-top:0;margin-bottom:0}
+#gpx-hero .pic{position:absolute;inset:0 0 0 34%}
+.rte #gpx-hero .pic img{display:block;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;object-fit:cover;object-position:46% 44%}
+#gpx-hero .pic:after{content:"";position:absolute;inset:0 0 0 -2px;background:linear-gradient(90deg,#12291f 1%,rgba(18,41,31,.86) 14%,rgba(18,41,31,.25) 38%,rgba(18,41,31,0) 56%)}
+#gpx-hero .top{position:relative;z-index:1;width:min(1180px,calc(100vw - 40px));margin:0 auto;padding:84px 0}
+#gpx-hero h1{margin:0;max-width:7.6em;font-family:var(--se);font-weight:500;font-size:clamp(46px,5.6vw,78px);line-height:.96;letter-spacing:-.018em;color:#fffdf7;text-wrap:balance}
+#gpx-hero .lead{margin:20px 0 0;max-width:22em;font-size:20px;line-height:1.45;color:#eaf0e4}
+#gpx-hero .act{margin:32px 0 0}
+#gpx-hero a.go{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 42px;border-radius:999px;background:var(--gold);color:#1b2a1f;font-size:19px;font-weight:600;text-decoration:none}
+#gpx-hero a.go:hover{background:#ecca80;color:#1b2a1f}
+#gpx-hero a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#gp-faq summary:focus-visible,#gp-faq a:focus-visible{outline:3px solid var(--goldt);outline-offset:3px}
+#gpx-hero.back .top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0}
+#gpx-hero.back .lead{display:none}
+#gpx-hero.back h1{font-size:clamp(24px,2.6vw,34px);max-width:none}
+#gpx-hero.back .act{margin:0}
+#gpx-hero.back .pic{display:none}
+#gpx-hero.back a.go{min-height:46px;padding:0 26px;font-size:17px;white-space:nowrap}
+html:not(.gpa-lock) #gp-root{padding-top:30px}
+#gp-root{scroll-margin-top:50px}
+#gp-root#gp-root #gp-intro-static{display:none}
+#gp-root#gp-root .gp-foot{display:none}
+#gp-guide.gp-guide{margin-top:0;padding:64px 0;background:var(--deep)}
+#gp-guide .in{width:min(1320px,calc(100vw - 40px));max-width:none;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#gp-guide figure{margin:0}
+.rte #gp-guide img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;border-radius:18px}
+#gp-guide h2{margin:18px 0 0;font-family:var(--se);font-weight:500;font-size:clamp(28px,2.8vw,38px);line-height:1.05;letter-spacing:-.01em;color:#fffdf7}
+#gp-faq.gp-faq{margin-top:0;padding:56px 0 40px;background:#fff}
+#gp-faq .qs{width:min(820px,calc(100vw - 40px));max-width:none;margin:0 auto;border-top:1px solid #e2dccf}
+#gp-faq details{border-bottom:1px solid #e2dccf}
+#gp-faq summary{list-style:none;cursor:pointer;display:flex;gap:20px;justify-content:space-between;align-items:center;padding:16px 0;min-height:44px}
 #gp-faq summary::-webkit-details-marker{display:none}
 #gp-faq summary h3{margin:0;font-family:var(--sa);font-size:19px;font-weight:500;line-height:1.35;color:var(--g)}
-#gp-faq summary:after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border:solid var(--goldt);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+#gp-faq summary:after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border:solid var(--goldt);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
 #gp-faq details[open] summary:after{transform:rotate(225deg) translate(-2px,-2px)}
-#gp-faq details p{margin:0 0 26px;font-size:17px;line-height:1.65;color:var(--mut);max-width:66ch}
-#gpx-end{padding:100px 0;text-align:center}
-#gpx-end h2{color:#fffdf7}
-#gpx-end p.gp-cta{margin:0 auto 34px;max-width:34em;font-size:19px;color:#dfe5da}
-#gpx-end p.gp-cta a{color:#fffdf7;font-weight:500;text-decoration-color:var(--gold)}
-.rte p.gp-more-tools{margin-top:44px}
-@media(max-width:1000px){
-#gpx-hero{padding:60px 0}
-#gpx-hero .top{grid-template-columns:minmax(0,1fr);gap:48px}
-#gp-guide ol.steps{gap:36px}
-}
+#gp-faq details p{margin:0 0 20px;font-size:17px;line-height:1.6;color:var(--mut);max-width:66ch}
+.rte p.gp-more-tools{margin:0 auto 32px;text-align:center}
 @media(max-width:749px){
-#gpx-hero{padding:44px 0;margin-top:14px}
-#gpx-hero .top{gap:36px}
-#gpx-hero .say{font-size:18px;margin-top:18px}
-#gpx-hero .act{margin-top:28px}
-#gpx-hero a.go,#gpx-end a.go{width:100%}
-#gpx-hero .free{text-align:center}
-#gp-guide .band,#gp-faq.gp-faq,#gpx-end{padding:68px 0}
-#gp-guide .band{scroll-margin-top:66px}
-#gp-guide .band p{font-size:18px}
-#gp-guide ol.steps{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:44px}
-.gpx-win{margin-top:36px;border-radius:12px}
-.gpx-pick{margin-top:26px}
-.gpx-pick>label{padding:0 15px;font-size:15px;margin:0 1px 6px}
-.gpx-pick .gpx-win{margin-top:18px}
-.rte .gpx-win.zoom img{width:130%;margin-left:-28%}
-#gp-root#gp-root .gpx-start{padding:36px 0 18px}
+#gpx-hero .pic{position:relative;inset:auto;height:270px}
+#gpx-hero .pic:after{background:linear-gradient(180deg,rgba(18,41,31,0) 50%,#12291f)}
+#gpx-hero .top{padding:0 0 36px}
+#gpx-hero h1{font-size:44px}
+#gpx-hero .lead{font-size:18px;margin-top:14px}
+#gpx-hero .act{margin-top:24px}
+#gpx-hero a.go{width:100%}
+#gpx-hero.back .top{gap:14px;padding:16px 0}
+#gpx-hero.back h1{font-size:22px;flex:1 1 0;min-width:0}#gpx-hero.back .top>*{min-width:0}#gpx-hero.back .act{flex:none;width:auto}#gpx-hero.back .act a{flex:none}
+#gpx-hero.back a.go{width:auto;padding:0 20px;font-size:16px}
+#gp-guide.gp-guide{padding:36px 0}
+#gp-guide .in{grid-template-columns:minmax(0,1fr);gap:30px}
+.rte #gp-guide img{border-radius:14px}
+#gp-guide h2{margin-top:12px;font-size:28px}
+#gp-faq.gp-faq{padding:28px 0}
 }
-@media(prefers-reduced-motion:reduce){#gpx-hero *,#gp-guide *,#gp-faq *,#gpx-end *{transition:none!important}}
-@media print{#gpx-hero,#gpx-end,#gp-guide,#gp-faq,.gp-more-tools{display:none!important}}
-#gp-guide .band.dark h2{color:#fffdf7}
-.gpx-sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;max-width:1040px;margin:56px auto 0}
-.gpx-sheets figure{margin:0;text-align:left}
-.rte .gpx-sheets img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:8px;box-shadow:0 0 0 1px rgba(31,42,36,.1),0 22px 50px -18px rgba(20,40,30,.3)}
-#gp-guide .gpx-sheets figcaption{margin-top:20px;font-size:16px;line-height:1.5;color:var(--mut);text-align:left}
-.gpx-sheets figcaption b{display:block;font-size:20px;font-weight:500;color:var(--g);margin-bottom:2px}
-.gpx-cur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 34px;max-width:1040px;margin:52px auto 0;text-align:left}
-.gpx-cur div{border-top:2px solid var(--goldt);padding-top:16px}
-.gpx-cur dt{font-size:20px;font-weight:500;color:var(--g)}
-.gpx-cur dd{margin:6px 0 0;font-size:16.5px;line-height:1.5;color:var(--mut)}
-.gpx-two{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:960px;margin:48px auto 0;text-align:left}
-#gp-guide .band .gpx-two h3{font-size:32px;margin:0 0 14px;max-width:none}
-#gp-guide .gpx-two ul{margin:0;padding:0;list-style:none}
-#gp-guide .gpx-two li{position:relative;margin:0;padding:12px 0 12px 32px;border-top:1px solid var(--line);font-size:17px;line-height:1.5;color:var(--ink);list-style:none}
-#gp-guide .gpx-two li:before{content:"";position:absolute;left:4px;top:17px;width:7px;height:13px;border:solid var(--goldt);border-width:0 2px 2px 0;transform:rotate(42deg)}
-#gp-guide .band .gpx-dl{margin-top:32px}
-#gp-guide .band a.go2{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:999px;background:var(--g);color:#fff;font-size:17px;font-weight:500;text-decoration:none}
-#gp-guide .band a.go2:hover{background:#2a5a46}
-#gp-guide .band .gpx-more{margin-top:26px;font-size:17px}
-@media(max-width:749px){
-.gpx-sheets{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:40px}
-.gpx-cur{grid-template-columns:minmax(0,1fr);gap:22px}
-.gpx-two{grid-template-columns:minmax(0,1fr);gap:40px}
-#gp-guide .band a.go2{width:100%;padding:0 16px}
-}
+#gp-faq details.all{border:0}
+#gp-faq details.all>summary{justify-content:center;gap:12px;margin:22px auto 6px;width:max-content;padding:10px 24px;border:1px solid #b9c4b5;border-radius:999px;font-family:var(--sa);font-size:17px;font-weight:500;color:var(--g)}
+#gp-faq details.all>summary .c,#gp-faq details.all[open]>summary .o{display:none}#gp-faq details.all[open]>summary .c{display:inline}
+#gp-faq details.all details:first-of-type{border-top:1px solid #e2dccf;margin-top:18px}
+#gp-faq details.all details:not([open]) summary:after{transform:rotate(45deg) translate(-2px,-2px)}
+#gp-faq .lk{padding:0;border:0;background:none;color:var(--g);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media print{#gpx-hero,#gp-guide,#gp-faq,.gp-more-tools{display:none!important}}
 </style>
+<div class="pic"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-hero-3d-2.jpg?v=1798824065&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-hero-3d-2.jpg?v=1798824065&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-hero-3d-2.jpg?v=1798824065&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-hero-3d-2.jpg?v=1798824065&amp;width=1400 1400w" sizes="(max-width: 749px) 100vw, 62vw" width="1950" height="1500" fetchpriority="high" alt="A vegetable garden in August drawn in 3D by the Garden Planner: raised beds of beetroot, chard, leeks and beans with gravel paths between them and a hedge behind"></div>
 <div class="top">
-<div>
-<h1>Garden planner for raised beds and <em>allotments</em></h1>
-<p class="say">Tell the Garden Planner how much room you have and what you like to eat, and it builds a month-by-month plan from today.</p>
+<h1>Garden planner for raised beds and allotments</h1>
+<p class="lead">A free garden planner that shows you what goes where, and what to do each month.</p>
 <p class="act"><a class="go" href="#gp-root">Start planning</a></p>
-<p class="free">100% free, with no sign-up and no email needed.</p>
-</div>
-<div class="pic"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-from-above.jpg?v=1798468331&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-from-above.jpg?v=1798468331&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-from-above.jpg?v=1798468331&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-from-above.jpg?v=1798468331&amp;width=1400 1400w" sizes="(max-width: 1000px) 95vw, 640px" width="1946" height="1500" fetchpriority="high" alt="A garden drawn from above in the Garden Planner: two curved flower and vegetable beds around a circular lawn, with a hedge, a rowan tree and a compost bin"></div>
 </div>
 <script>try{if(/"stage":"plan"/.test(localStorage.getItem("gp-state-v4")||"")){document.getElementById("gpx-hero").classList.add("back");document.querySelector("#gpx-hero .go").textContent="Open my plan"}}catch(e){}</script>
 </header>
-<div class="gp-intro gpx-start" id="gp-intro-static">
-<h2>Make your plan</h2>
-<p class="lead">Timings and spacings are based on Charles Dowding's no-dig methods and RHS advice for the UK.</p>
-</div>
-<div id="gp-root" data-export="1" data-acct-client="7f05b168-b159-47df-af93-4088ba2b07f9" data-no-lic="1"><noscript><p class="gp-noscript">The planner needs JavaScript switched on. Three steps take you from bare beds to a year of jobs: your space, your crops, then your plan. <a href="#gp-guide">See how the garden planner works</a>.</p></noscript></div>
-<script src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/growing-planner-v34.js?v=1798477763" charset="utf-8"></script>
+<div class="gp-intro" id="gp-intro-static" hidden></div>
+<div id="gp-root" data-export="1" data-acct-client="7f05b168-b159-47df-af93-4088ba2b07f9" data-no-lic="1"><noscript><p class="gp-noscript">The planner needs JavaScript switched on. Three steps take you from bare beds to a year of jobs: your space, your crops, then your plan. <a href="#gp-faq">See how the garden planner works</a>.</p></noscript></div>
+<script src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/growing-planner-v35-6.js?v=1798830462" charset="utf-8"></script>
 <section class="gp-guide" id="gp-guide">
-<div class="band cream">
-<h2>How the garden planner works</h2>
-<p>A vegetable garden planner for raised beds, and an allotment planner for a full plot.</p>
-<ol class="steps">
-<li><strong>Your space.</strong> From a few pots or one raised bed to a full allotment, or enter your own bed sizes in metres or feet.</li>
-<li><strong>Your crops.</strong> Tap what you want to grow. Skip this step and the planner chooses reliable, productive crops for you.</li>
-<li><strong>Your plan.</strong> Each crop gets its own stretch of bed, a start date and the number of plants that fit.</li>
-</ol>
-</div>
-<div class="band" id="gpx-design">
-<h2>What your plan shows</h2>
-<p>Your garden, drawn to scale. Start from a ready-made design or an empty plot, then drag in beds, trees and pots.</p>
-<div class="gpx-pick">
-<input type="radio" name="gpx-d" id="gpx-d1" checked><label for="gpx-d1">Veg garden</label>
-<input type="radio" name="gpx-d" id="gpx-d2"><label for="gpx-d2">Curved beds</label>
-<input type="radio" name="gpx-d" id="gpx-d3"><label for="gpx-d3">Patio</label>
-<div class="gpx-win zoom w1"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-veg-garden.jpg?v=1798468331&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-veg-garden.jpg?v=1798468331&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-veg-garden.jpg?v=1798468331&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-veg-garden.jpg?v=1798468331&amp;width=1400 1400w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-veg-garden.jpg?v=1798468331&amp;width=2000 2000w" sizes="(max-width: 749px) 130vw, 980px" width="2332" height="1746" loading="lazy" decoding="async" alt="A vegetable garden plan with four raised beds and a round bed on gravel, a hedge, an apple tree and a cold frame"></div>
-<div class="gpx-win zoom w2"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-curved-beds.jpg?v=1798468331&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-curved-beds.jpg?v=1798468331&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-curved-beds.jpg?v=1798468331&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-curved-beds.jpg?v=1798468331&amp;width=1400 1400w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-curved-beds.jpg?v=1798468331&amp;width=2000 2000w" sizes="(max-width: 749px) 130vw, 980px" width="2324" height="1722" loading="lazy" decoding="async" alt="A ready-made garden design with a keyhole bed, a curved border, a round bed and an oval bed, all planted with vegetables"></div>
-<div class="gpx-win zoom w3"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-patio.jpg?v=1798468331&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-patio.jpg?v=1798468331&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-patio.jpg?v=1798468331&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-patio.jpg?v=1798468331&amp;width=1400 1400w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-patio.jpg?v=1798468331&amp;width=2000 2000w" sizes="(max-width: 749px) 130vw, 980px" width="2324" height="1748" loading="lazy" decoding="async" alt="A 5 by 4 metre patio garden plan with pots, troughs, a half barrel and a grow bag of tomatoes, herbs and salad"></div>
-</div>
-</div>
-<div class="band dark" id="gpx-3d">
-<h3>Your beds in 3D, all year</h3>
-<p>Every crop at its real size and spacing. Pick a month, or press Play the year to watch the beds fill, grow and clear.</p>
-<div class="gpx-pick">
-<input type="radio" name="gpx-g" id="gpx-g1" checked><label for="gpx-g1">Flowers in June</label>
-<input type="radio" name="gpx-g" id="gpx-g2"><label for="gpx-g2">Veg in June</label>
-<input type="radio" name="gpx-g" id="gpx-g3"><label for="gpx-g3">Beans in August</label>
-<div class="gpx-win w1"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-flowers.jpg?v=1798468330&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-flowers.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-flowers.jpg?v=1798468330&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-flowers.jpg?v=1798468330&amp;width=1400 1400w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-flowers.jpg?v=1798468330&amp;width=2000 2000w" sizes="(max-width: 1020px) 95vw, 980px" width="2400" height="1401" loading="lazy" decoding="async" alt="A curved raised bed in June in 3D, with sweet peas, cornflowers and French marigolds in flower beside runner beans and tomatoes"></div>
-<div class="gpx-win w2"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-veg.jpg?v=1798468331&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-veg.jpg?v=1798468331&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-veg.jpg?v=1798468331&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-veg.jpg?v=1798468331&amp;width=1400 1400w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-june-veg.jpg?v=1798468331&amp;width=2000 2000w" sizes="(max-width: 1020px) 95vw, 980px" width="2264" height="1698" loading="lazy" decoding="async" alt="Two raised beds in June in 3D, with a list of what is growing, in flower and ready to pick"></div>
-<div class="gpx-win w3"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-3d.jpg?v=1798468330&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-3d.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-3d.jpg?v=1798468330&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-garden-3d.jpg?v=1798468330&amp;width=1400 1400w" sizes="(max-width: 1020px) 95vw, 980px" width="1628" height="972" loading="lazy" decoding="async" alt="A raised bed in August in 3D, with runner beans climbing canes and ripe tomatoes"></div>
-</div>
-</div>
-<div class="band" id="gpx-sun">
-<h3>Sun and shade</h3>
-<p>Add your house, fences, hedges and trees, and see how many hours of direct sun each bed gets.</p>
-<div class="gpx-win zoom"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-sun-and-shade.jpg?v=1798468330&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-sun-and-shade.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-sun-and-shade.jpg?v=1798468330&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-sun-and-shade.jpg?v=1798468330&amp;width=1400 1400w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-sun-and-shade.jpg?v=1798468330&amp;width=2000 2000w" sizes="(max-width: 749px) 130vw, 980px" width="2324" height="1742" loading="lazy" decoding="async" alt="A garden plan with the shade of a tall hedge falling across a curved bed at 6pm in June, and the hours of direct sun for each bed"></div>
-</div>
-<div class="band cream" id="gpx-months">
-<h3>A <span style="white-space:nowrap">month-by-month</span> vegetable planting calendar</h3>
-<p>What to sow, plant out and pick, each with its date, ready to tick off.</p>
-<div class="gpx-pick">
-<input type="radio" name="gpx-m" id="gpx-m1" checked><label for="gpx-m1">This month</label>
-<input type="radio" name="gpx-m" id="gpx-m2"><label for="gpx-m2">Whole year</label>
-<div class="gpx-win w1"><picture><source media="(max-width: 749px)" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-monthly-jobs-phone.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-monthly-jobs-phone.jpg?v=1798468330&amp;width=900 900w" sizes="92vw" width="904" height="1150"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-monthly-jobs.jpg?v=1798468330&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-monthly-jobs.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-monthly-jobs.jpg?v=1798468330&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-monthly-jobs.jpg?v=1798468330&amp;width=1400 1400w" sizes="(max-width: 1020px) 95vw, 980px" width="1968" height="1440" loading="lazy" decoding="async" alt="The jobs for May, week by week, with crops to sow, plant out and pick"></picture></div>
-<div class="gpx-win w2"><picture><source media="(max-width: 749px)" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-calendar-phone.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-calendar-phone.jpg?v=1798468330&amp;width=900 900w" sizes="92vw" width="1000" height="1744"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-calendar.jpg?v=1798468330&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-calendar.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-calendar.jpg?v=1798468330&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-calendar.jpg?v=1798468330&amp;width=1400 1400w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-calendar.jpg?v=1798468330&amp;width=2000 2000w" sizes="(max-width: 1020px) 95vw, 980px" width="2072" height="1518" loading="lazy" decoding="async" alt="A January to December calendar with bars for growing indoors, in the bed and harvest for broad beans, chard, carrots and tomatoes"></picture></div>
-</div>
-</div>
-<div class="band" id="gpx-counts">
-<h3>Plant counts, dates and swaps</h3>
-<p>Click any crop to see how many plants fit and when to sow, plant and pick. Press Swap to see what else suits that space.</p>
-<div class="gpx-pick">
-<input type="radio" name="gpx-c" id="gpx-c1" checked><label for="gpx-c1">Plant counts</label>
-<input type="radio" name="gpx-c" id="gpx-c2"><label for="gpx-c2">Crop dates</label>
-<div class="gpx-win w1"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-plant-counts.jpg?v=1798468331&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-plant-counts.jpg?v=1798468331&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-plant-counts.jpg?v=1798468331&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-plant-counts.jpg?v=1798468331&amp;width=1400 1400w" sizes="(max-width: 1020px) 95vw, 980px" width="1720" height="1264" loading="lazy" decoding="async" alt="A bed of chard, nasturtiums, cosmos and leeks seen from above, with 108 leek plants counted and their sowing, planting and picking dates"></div>
-<div class="gpx-win w2"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-dates.jpg?v=1798468331&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-dates.jpg?v=1798468331&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-dates.jpg?v=1798468331&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-crop-dates.jpg?v=1798468331&amp;width=1400 1400w" sizes="(max-width: 1020px) 95vw, 980px" width="1772" height="1302" loading="lazy" decoding="async" alt="Courgettes picked out on a garden plan, with a Swap button and the dates to sow indoors, plant out and pick"></div>
-</div>
-</div>
-<div class="band cream" id="gpx-feeds">
-<h3>Feeds for your plan</h3>
-<p>A feed from the Dr Forest range matched to each crop. Peas, beans, onions and carrots get <a href="/products/vegetable-fruit-fertiliser">Fruit &amp; Vegetable Fertiliser <span style="white-space:nowrap">4-5-6</span></a>, which I formulate and blend myself in Stockport.</p>
-<div class="gpx-win"><picture><source media="(max-width: 749px)" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-feeds-phone.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-feeds-phone.jpg?v=1798468330&amp;width=900 900w" sizes="92vw" width="904" height="1116"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-feeds.jpg?v=1798468330&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-feeds.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-feeds.jpg?v=1798468330&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-feeds.jpg?v=1798468330&amp;width=1400 1400w" sizes="(max-width: 1020px) 95vw, 980px" width="1608" height="1116" loading="lazy" decoding="async" alt="A list of Dr Forest feeds matched to the crops in a plan"></picture></div>
-</div>
-<div class="band" id="gpx-save">
-<h3>Save, print and share</h3>
-<p>Your plan saves itself in this browser. Download a PDF, add the dates to your calendar, or copy a link to open it on another device.</p>
-<div class="gpx-win"><picture><source media="(max-width: 749px)" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-save-print-share-phone.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-save-print-share-phone.jpg?v=1798468330&amp;width=900 900w" sizes="92vw" width="1000" height="476"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-save-print-share.jpg?v=1798468330&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-save-print-share.jpg?v=1798468330&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-save-print-share.jpg?v=1798468330&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-save-print-share.jpg?v=1798468330&amp;width=1400 1400w" sizes="(max-width: 1020px) 95vw, 980px" width="1560" height="927" loading="lazy" decoding="async" alt="The Share tab, with buttons to download a PDF or an A3 wallchart, add the dates to a calendar, copy a link or print"></picture></div>
-</div>
-<div class="band cream" id="gpx-school">
-<h2>Gardening with a school or club?</h2>
-<p>The <a href="/pages/school-garden-planner">school garden planner</a> fits the jobs around your term dates, with a bed for each class, job cards to print and a lesson for each half term. It is free too.</p>
-<div class="gpx-win"><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/school-garden-planner-class-screen.jpg?v=1798476671&amp;width=1400" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/school-garden-planner-class-screen.jpg?v=1798476671&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/school-garden-planner-class-screen.jpg?v=1798476671&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/school-garden-planner-class-screen.jpg?v=1798476671&amp;width=1400 1400w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/school-garden-planner-class-screen.jpg?v=1798476671&amp;width=2000 2000w" sizes="(max-width: 1020px) 95vw, 980px" width="2400" height="1375" loading="lazy" decoding="async" alt="The class screen for one week in May, with a job each for Year 2 and Year 4"></div>
-</div>
-<div class="band" id="gpx-guide">
-<h2>How to use the garden planner</h2>
-<p>A short guide with pictures: make your plan, draw your garden, follow the jobs and save it all.</p>
-<p class="gpx-dl"><a class="go2" href="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/how-to-use-the-garden-planner.pdf?v=1798476672">Download the guide (PDF)</a></p>
-<p class="gpx-more">For more on any crop, open it in your plan and follow the link to its guide, or browse all the <a href="/pages/plant-growing-directory">how-to-grow guides</a>.</p>
+<div class="in">
+<figure><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-from-above-2.jpg?v=1798824064&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-from-above-2.jpg?v=1798824064&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-from-above-2.jpg?v=1798824064&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-design-from-above-2.jpg?v=1798824064&amp;width=1400 1400w" sizes="(max-width: 749px) 92vw, 580px" alt="A garden plan from above with planted beds, filling the screen, and beds and pots to drag in" width="1600" height="957" loading="lazy" decoding="async"><h2>Draw your beds to scale</h2></figure>
+<figure><img src="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-3d-garden-august-2.jpg?v=1798824064&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-3d-garden-august-2.jpg?v=1798824064&amp;width=500 500w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-3d-garden-august-2.jpg?v=1798824064&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0049/8194/8504/files/garden-planner-3d-garden-august-2.jpg?v=1798824064&amp;width=1400 1400w" sizes="(max-width: 749px) 92vw, 580px" alt="A garden in 3D in August, with a curved raised bed of vegetables and flowers around a lawn, and the months of the year along the bottom" width="1600" height="957" loading="lazy" decoding="async"><h2>See them in 3D, all year</h2></figure>
 </div>
 </section>
 <section class="gp-faq" id="gp-faq">
-<h2>Questions about the garden planner</h2>
 <div class="qs">
-<details><summary><h3>Is the garden planner free?</h3></summary><p>Yes, 100% free, with no sign-up and no email needed. The plan, the garden design, the 3D garden, the journal, the PDF, the wallchart, the calendar dates and the plan link all cost nothing. Your plan saves in your own browser, and the plan link opens it on another device.</p></details>
-<details><summary><h3>Do I need an account?</h3></summary><p>No. Your plan and journal save themselves on the device you use. If you already have a Dr Forest account, you can sign in to keep your plan and journal notes with it, and open them on any device where you sign in. Journal photos always stay on the device you added them on, so use Back up photos now and then.</p></details>
-<details><summary><h3>What should I grow in a raised bed?</h3></summary><p>Start with what you like to eat. Pick one raised bed as your space and tap your favourites, or use the Easy first year quick pick, which starts with new potatoes, lettuce, garlic, radishes and beetroot. The planner fits what has room and fills any gaps with good crops. If you want to start today, tap something from What you can plant now.</p></details>
-<details><summary><h3>Does it work for an allotment?</h3></summary><p>Yes. Choose half an allotment for six beds of 1.2 by 5 metres or a full allotment for twelve, or enter your own bed sizes. Every crop gets a fixed place in a numbered bed, each bed shows which crops to rotate in next year, and next year's plan does the rotating for you. Allotment committees can also plan the whole site, with a welcome link for each new plot holder.</p></details>
-<details><summary><h3>Can a school or club use it?</h3></summary><p>Yes, for free. Choose School or club at the start, or use the <a href="/pages/school-garden-planner">school garden planner</a>. The plan follows your term dates, with a bed for each class, job cards written for children, a class screen for the whiteboard and a lesson for each half term.</p></details>
-<details><summary><h3>Where do the sowing dates come from?</h3></summary><p>Timings and spacings are based on Charles Dowding's no-dig methods and RHS advice for the UK. Enter your postcode and every sowing, planting and harvest date moves to suit the frosts where you grow. UK postcodes use Met Office records for your postcode district. The planner also takes postcodes from the US, Canada, Ireland, Australia, New Zealand, France, Germany, the Netherlands, Belgium, Spain, Portugal, Italy, Austria, Switzerland, Denmark, Sweden, Norway and Finland: pick your country and the dates come from NASA climate records for your area, with Australia and New Zealand on the southern year. Without a postcode the plan assumes a last spring frost in mid May, and you can choose a milder or colder area or enter your own frost date instead.</p></details>
-<details><summary><h3>What happens at the end of the season?</h3></summary><p>Make next year's plan from this one and the planner rotates your vegetables, so each family goes into a bed where it did not grow this year. The new plan takes over by itself when its season starts, and anything still growing carries on until it finishes.</p></details>
-<details><summary><h3>How is the food value worked out?</h3></summary><p>Each food crop's harvest in a good year is valued at organic prices per kilo, the average of Sainsbury's and Waitrose prices on 12 November 2026 wherever both sell it organic. Cut flowers are valued per stem. The total at the top of your plan adds those up.</p></details>
+<details><summary><h3>Is it completely free?</h3></summary><p>Yes. Every part of it is free, with no sign-up, no email and no paid version. You only sign in if you want to keep your plan in a Dr Forest account.</p></details>
+<details><summary><h3>How do I plan a vegetable garden?</h3></summary><p>Measure your space, note which parts get the most sun, and list what you like to eat. Put tall crops where they will not shade shorter ones, and leave room to reach every bed. Or let the planner do it: choose your space, tap your crops, and it places each one and dates every job.</p></details>
+<details><summary><h3>When should I start planting vegetables in the UK?</h3></summary><p>Most sowing happens from March to May. Lettuce can start under cover in February. First early potatoes go in around late March, and courgettes go out after the last frost, which is late May or early June in most places. Add your postcode and the planner sets the dates for where you live.</p></details>
+<details><summary><h3>What are the easiest vegetables to grow in a raised bed?</h3></summary><p>Lettuce, radishes, beetroot, courgettes and new potatoes are good first crops. Two <a href="/pages/how-to-grow-courgettes">courgette</a> plants are plenty for most households, and first early <a href="/pages/how-to-grow-potatoes">potatoes</a> can be ready in 12 weeks. The Easy first year quick pick starts you off with crops like these.</p></details>
+<details><summary><h3>How many vegetables can I fit in a raised bed?</h3></summary><p>It depends on the crop. Courgettes need about a square metre each. Tomatoes go 45 to 60 cm apart, first early potatoes 30 cm apart, and a small cos <a href="/pages/how-to-grow-lettuce">lettuce</a> needs 15 cm. The planner works out how many plants fit your bed, and what can follow when a crop finishes.</p></details>
+<details><summary><h3>What should not be planted together?</h3></summary><p>Keep potatoes and <a href="/pages/how-to-grow-tomatoes">tomatoes</a> in separate beds, a few metres apart if you can, because they catch the same blight. Give blueberries their own pot of ericaceous compost, as they need acid soil. Mint is best in a pot too, because it spreads. The planner checks each bed and tells you about a bad match.</p></details>
+<details><summary><h3>How deep should a raised bed be?</h3></summary><p>The RHS says 30 cm is enough for salad leaves and strawberries, and that most plants do better with 45 cm or more. If the bed stands on soil rather than paving, roots can also grow down into the ground below.</p></details>
+<details><summary><h3>Does it work for an allotment or a school?</h3></summary><p>Yes. Choose half an allotment for six beds or a full allotment for twelve, or enter your own sizes. Schools and clubs can use the <a href="/pages/school-garden-planner">school garden planner</a>, which follows your term dates.</p></details>
+<details><summary><h3>Where do the sowing dates come from?</h3></summary><p>They are based on Charles Dowding's no-dig methods and RHS advice for the UK, then moved to suit the frosts where you live. Without a postcode, the plan assumes a last spring frost in mid May.</p></details>
+<details class="all"><summary><span class="o">More questions</span><span class="c">Fewer questions</span></summary>
+<details><summary><h3>What can I plant now?</h3></summary><p>Open your plan and look for What to plant now. It lists crops you can start this month that suit your climate and have room in your beds.</p></details>
+<details><summary><h3>What grows well next to tomatoes?</h3></summary><p>Basil and French marigolds are easy neighbours, as they like the same warmth and stay small. Claims that they keep pests away are not well proven, so choose them because you want to grow them. Keep tomatoes away from potatoes.</p></details>
+<details><summary><h3>How does crop rotation work in raised beds?</h3></summary><p>Move each plant family to a different bed every year, so pests and diseases do not build up in the soil. Leave at least three years before potatoes go back in the same bed. When you make next year's plan, the planner moves the families for you.</p></details>
+<details><summary><h3>Can I grow vegetables in pots?</h3></summary><p>Yes. One tomato plant suits a 30 to 45 cm pot, a compact courgette needs one at least 45 cm wide, and loose-leaf lettuce crops in a trough 15 cm deep. Choose Pots on a patio as your space, and check the compost every day in summer.</p></details>
+<details><summary><h3>What vegetables grow in shade?</h3></summary><p>Lettuce, spinach, chard, kale, beetroot and peas put up with light shade. Lettuce is happier with some shade in midsummer. Tomatoes, courgettes and other fruiting crops need full sun. Tell the planner which way your garden faces and it uses the sunny side for the crops that need it.</p></details>
+<details><summary><h3>What vegetables can I grow in winter?</h3></summary><p>Kale, leeks, parsnips and Brussels sprouts stand in the ground through the cold. Winter lettuce and oriental leaves crop under cover. Most are sown from spring to late summer, so plan them early. Tap December or January in the planner to see what would still be growing.</p></details>
+<details><summary><h3>Do vegetables in raised beds need feeding?</h3></summary><p>Not always. Good garden compost each year is enough for many crops, and peas and beans rarely need more. Hungry crops such as tomatoes need the most, and pots need feeding because compost runs out. The planner shows what each crop needs and how much.</p></details>
+<details><summary><h3>Will my plan be saved?</h3></summary><p>Yes, in the browser you use, as you go. To open it on another device, save a link or sign in to a Dr Forest account. Journal photos stay on the device you added them on.</p></details>
+<details><summary><h3>Can I print my plan?</h3></summary><p>Yes. Feeds &amp; share has the whole plan as a PDF, an A3 wallchart and your seed list to take to the garden centre. You can also add the dates to your calendar.</p></details>
+<details><summary><h3>How do I use the planner?</h3></summary><p>Press How to use, at the top of your plan, for step-by-step instructions. <button type="button" class="lk" data-help="start">Open the instructions</button></p></details>
+<details><summary><h3>Can I download the software and run it myself?</h3></summary><p>Yes. The planner is open source under the MIT licence. <a href="https://github.com/drforest-uk/growing-planner" target="_blank" rel="noopener">Download it from GitHub</a> to run on your own computer or website.</p></details>
+</details>
 </div>
 </section>
-<section id="gpx-end">
-<h2>Ready when you are</h2>
-<p class="gp-cta"><a href="#gp-root">Make your plan now</a>: it is free from start to finish, with nothing to sign up for.</p>
-<a class="go" href="#gp-root">Start planning</a>
-</section>
-<p class="gp-more-tools">More free help: the <a href="/pages/plant-growing-directory">how-to-grow guides</a>, the <a href="/pages/tomato-growing-calendar">tomato growing calendar</a>, the <a href="/pages/soil-ph-calculator">soil pH calculator</a>, the <a href="/pages/liquid-fertiliser-calculator">liquid fertiliser calculator</a> and the <a href="/pages/feeding-schedule">feeding schedule</a>.</p>
+<p class="gp-more-tools"><a href="/pages/plant-growing-directory">How-to-grow guides</a> &nbsp;·&nbsp; <a href="/pages/soil-ph-calculator">Soil pH calculator</a> &nbsp;·&nbsp; <a href="/pages/feeding-schedule">Feeding schedule</a></p>
